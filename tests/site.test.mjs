@@ -1,0 +1,108 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { games } from '../src/games.js';
+import { urlProblem, validateGames } from '../scripts/registry.mjs';
+import { build } from '../scripts/build.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const srcDir = join(root, 'src');
+
+const EXPECTED = [
+  ['CAPY KART', 'playable', 'Race your capybara around colorful tracks.'],
+  ['CAPY FISH', 'playable', 'Cast a line with friends and see who lands the biggest fish.'],
+  ['CAPY CAFE', 'playable', 'Blend smoothies, serve customers, and decorate your café.'],
+  ['CAPY DRAW', 'coming-soon', 'A place to draw and doodle with Capy.'],
+  ['CAPY BEAT', 'coming-soon', 'Tap along to the beat with Capy.'],
+];
+
+// Build once into a temp folder for the HTML checks.
+const out = mkdtempSync(join(tmpdir(), 'capyclub-'));
+await build(out, { quiet: true });
+const html = readFileSync(join(out, 'index.html'), 'utf8');
+process.on('exit', () => rmSync(out, { recursive: true, force: true }));
+
+const sectionHtml = (id) => {
+  const m = html.match(new RegExp(`<section[^>]*aria-labelledby="${id}"[\\s\\S]*?</section>`));
+  assert.ok(m, `section ${id} exists`);
+  return m[0];
+};
+const cards = (section) => section.match(/<li class="card[\s\S]*?<\/li>/g) ?? [];
+
+test('registry lists the five games in order with exact names and copy', () => {
+  assert.deepEqual(
+    games.map((g) => [g.title, g.status, g.description]),
+    EXPECTED,
+  );
+});
+
+test('registry is valid', () => {
+  const { errors } = validateGames(games, srcDir);
+  assert.deepEqual(errors, []);
+});
+
+test('the validator rejects placeholder, insecure, hash and repository links', () => {
+  assert.equal(urlProblem(''), null);
+  assert.equal(urlProblem('https://www.capykart.com/play/'), null);
+  assert.equal(urlProblem('https://tinymana.github.io/Capyfish/play/'), null);
+  assert.ok(urlProblem('#'));
+  assert.ok(urlProblem('#play'));
+  assert.ok(urlProblem('http://www.capykart.com/play/'));
+  assert.ok(urlProblem('https://example.com/game'));
+  assert.ok(urlProblem('https://github.com/tinymana/Capycafe'));
+  assert.ok(urlProblem('capycafe.html'));
+});
+
+test('playable cards keep registry order and link straight to each game in the same tab', () => {
+  const list = cards(sectionHtml('play-now'));
+  const playable = games.filter((g) => g.status === 'playable');
+  assert.equal(list.length, playable.length);
+  playable.forEach((g, i) => {
+    const card = list[i];
+    assert.match(card, new RegExp(`<h3[^>]*>${g.title}</h3>`));
+    const links = card.match(/<a [^>]*>[\s\S]*?<\/a>/g) ?? [];
+    if (g.url) {
+      assert.equal(links.length, 1, `${g.title} has one link`);
+      assert.ok(links[0].includes(`href="${g.url}"`), `${g.title} links to ${g.url}`);
+      assert.ok(!/target=/.test(links[0]), `${g.title} opens in the same tab`);
+      assert.match(links[0], new RegExp(`>Play<span class="visually-hidden"> ${g.title}</span></a>`));
+      assert.ok(!card.includes('Link unavailable'));
+    } else {
+      assert.equal(links.length, 0, `${g.title} has no link`);
+      assert.ok(card.includes('<p class="unavailable">Link unavailable</p>'));
+      assert.ok(!card.includes('Coming Soon'), 'a missing URL never looks like Coming Soon');
+    }
+  });
+});
+
+test('Coming Soon cards are visible and have nothing to click or focus', () => {
+  const list = cards(sectionHtml('coming-soon'));
+  assert.deepEqual(
+    list.map((c) => c.match(/<h3[^>]*>([^<]+)<\/h3>/)[1]),
+    ['CAPY DRAW', 'CAPY BEAT'],
+  );
+  for (const card of list) {
+    assert.ok(card.includes('<p class="badge">Coming Soon</p>'));
+    assert.ok(!/<a[\s>]|<button|tabindex|href=|onclick/i.test(card));
+  }
+});
+
+test('no hash links and no root-relative asset paths', () => {
+  assert.ok(!/href="#/.test(html));
+  assert.ok(!/(src|href)="\//.test(html), 'paths stay relative so the site works in a subdirectory');
+});
+
+test('every local asset the page and stylesheet use exists in the build', () => {
+  const css = readFileSync(join(out, 'styles.css'), 'utf8');
+  const refs = new Set();
+  for (const m of html.matchAll(/(?:src|href)="([^"]+)"/g)) refs.add(m[1]);
+  for (const m of html.matchAll(/srcset="([^"]+)"/g)) m[1].split(',').forEach((p) => refs.add(p.trim().split(/\s+/)[0]));
+  for (const m of html.matchAll(/url\('([^']+)'\)/g)) refs.add(m[1]);
+  for (const m of css.matchAll(/url\("([^"]+)"\)/g)) refs.add(m[1]);
+  const local = [...refs].filter((r) => !/^https?:/.test(r));
+  assert.ok(local.length > 10);
+  for (const r of local) assert.ok(existsSync(join(out, r)), `missing asset: ${r}`);
+});

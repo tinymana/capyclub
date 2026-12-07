@@ -1,0 +1,21 @@
+{
+  "name": "capyclub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capy Club: the homepage for the Capy games from Tiny Mana Studios.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && node scripts/serve.mjs",
+    "preview:subdir": "node scripts/build.mjs && node scripts/serve.mjs --base /capyclub/",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check:layout": "node scripts/build.mjs && node scripts/check-layout.mjs",
+    "check": "npm test && npm run check:layout"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+  <rect width="640" height="360" fill="#e9ddff"/>
+  <g fill="#d6c4ff"><circle cx="60" cy="50" r="10"/><circle cx="180" cy="90" r="6"/><circle cx="560" cy="60" r="12"/><circle cx="470" cy="120" r="6"/><circle cx="90" cy="170" r="7"/></g>
+  <rect x="0" y="276" width="640" height="84" fill="#c9a6ff"/>
+  <g transform="rotate(-8 120 250)"><rect x="60" y="200" width="120" height="90" rx="6" fill="#fff" stroke="#3b1352" stroke-width="3"/><path d="M78 268 q20 -40 40 -10 t40 -24" fill="none" stroke="#19c3ff" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="222" r="10" fill="#ffc93c"/></g>
+  <g transform="rotate(10 520 250)"><rect x="470" y="196" width="110" height="84" rx="6" fill="#fff" stroke="#3b1352" stroke-width="3"/><path d="M488 262 l20 -30 l16 18 l14 -12 l22 24" fill="none" stroke="#ff4fa3" stroke-width="5" stroke-linejoin="round"/></g>
+  <g stroke-linecap="round" stroke-width="12"><path d="M230 330 l70 -10" stroke="#ff4d4d"/><path d="M330 334 l70 -2" stroke="#19c3ff"/><path d="M430 330 l64 8" stroke="#7ed321"/></g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe3ff"/><stop offset="1" stop-color="#d8f7ff"/></linearGradient>
+    <pattern id="chk" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#fff"/><rect width="10" height="10" fill="#2a1240"/><rect x="10" y="10" width="10" height="10" fill="#2a1240"/></pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="560" cy="64" r="34" fill="#ffd84a"/>
+  <path d="M0 170 Q120 120 250 160 T520 150 T640 140 V360 H0Z" fill="#8fdc5a"/>
+  <path d="M0 210 Q160 170 330 200 T640 190 V360 H0Z" fill="#6cc63f"/>
+  <path d="M-20 360 C120 250 260 230 340 250 S560 300 680 230 V360Z" fill="#5a5470"/>
+  <path d="M-20 360 C120 250 260 230 340 250 S560 300 680 230" fill="none" stroke="#ff4d4d" stroke-width="10" stroke-dasharray="18 18"/>
+  <path d="M-20 360 C120 250 260 230 340 250 S560 300 680 230" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="18 18" stroke-dashoffset="18"/>
+  <path d="M40 360 C160 290 270 280 340 296 S540 330 680 290" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="22 20" opacity=".8"/>
+  <rect x="450" y="262" width="22" height="98" fill="url(#chk)" transform="rotate(-14 461 311)"/>
+  <g fill="#7a4a22"><path d="M64 214 q6 -50 -4 -96 l10 0 q12 46 4 96z"/><path d="M590 230 q-4 -54 8 -100 l10 2 q-12 46 -6 98z"/></g>
+  <g fill="#2fae4a"><path d="M66 120 q-40 -6 -60 18 q34 -6 60 -10z"/><path d="M66 120 q40 -10 64 10 q-34 -4 -64 -2z"/><path d="M66 120 q-10 -34 -40 -44 q22 22 34 46z"/><path d="M66 120 q14 -34 46 -40 q-26 20 -40 42z"/><path d="M602 132 q-40 -6 -60 18 q34 -6 60 -10z"/><path d="M602 132 q40 -10 64 10 q-34 -4 -64 -2z"/><path d="M602 132 q-10 -34 -40 -44 q22 22 34 46z"/><path d="M602 132 q14 -34 46 -40 q-26 20 -40 42z"/></g>
+</svg>
