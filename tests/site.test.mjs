@@ -106,3 +106,11 @@ test('every local asset the page and stylesheet use exists in the build', () => 
   assert.ok(local.length > 10);
   for (const r of local) assert.ok(existsSync(join(out, r)), `missing asset: ${r}`);
 });
+
+test('custom domain is set and the share image exists', () => {
+  assert.equal(readFileSync(join(out, 'CNAME'), 'utf8').trim(), 'capyclub.games');
+  const og = html.match(/<meta property="og:image" content="https:\/\/capyclub\.games\/([^"]+)"/);
+  assert.ok(og, 'og:image uses the capyclub.games address');
+  assert.ok(existsSync(join(out, og[1])), `share image missing: ${og[1]}`);
+  assert.match(html, /<link rel="canonical" href="https:\/\/capyclub\.games\/">/);
+});
