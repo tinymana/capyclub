@@ -2,7 +2,7 @@
 
 The homepage for the Capy games from Tiny Mana Studios. Kids pick a game and press **Play**, which opens that game's own site. CAPY KART, CAPY FISH and CAPY CAFE each stay on their own site; CAPY DRAW, CAPY BEAT and CAPY TYPE show as Coming Soon.
 
-Live address: **https://www.capyclub.games/** (capyclub.games redirects there). It's a small static site: plain HTML and CSS built by a short Node script. There are no accounts, no database and no client-side JavaScript. All paths are relative, so it works at the root of a domain or under a project subdirectory like `https://tinymana.github.io/capyclub/`.
+Live address: **https://www.capyclub.games/** (capyclub.games redirects there). It's a small static site: plain HTML and CSS built by a short Node script. There are no accounts and no sign-ups. The only script is the small Capy Hugs counter at the bottom of the page. All paths are relative, so it works at the root of a domain or under a project subdirectory like `https://tinymana.github.io/capyclub/`.
 
 ## Run it locally
 
@@ -47,6 +47,12 @@ If a playable game has an empty `url`, it stays in **Play now** with a "Link una
 Coming Soon cards with no `art` show a simple icon (in `scripts/registry.mjs`); setting `art` replaces it. Export new images as WebP around 640px wide for logos and keep them small. The page reads image sizes from the files, so there's nothing else to update.
 
 Fonts: headings use Lilita One (SIL Open Font License, included in `src/assets/fonts/`).
+
+## Capy Hugs counter
+
+The heart counter at the bottom of the page counts one hug per browser per day (a date in the browser's local storage stops repeat counting on refresh) and shows the total. The total lives in the studio's Supabase project **tiny-mana-jams**, in the one-row table `capyclub_hugs`. The page can only call two functions, `capyclub_hug()` (add one and return the total) and `capyclub_hug_count()` (read the total); it can't read or change the table directly. Nothing about the visitor is sent or stored. If Supabase can't be reached, the counter simply stays hidden. The script and its public (publishable) key are at the end of `src/index.html`.
+
+To reset or set the total, run in the Supabase SQL editor: `update public.capyclub_hugs set hugs = 0 where id = 1;`
 
 ## Checks
 

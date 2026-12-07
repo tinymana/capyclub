@@ -83,11 +83,49 @@
   </main>
 
   <footer class="footer">
+    <div class="hugs" data-hugs hidden>
+      <p class="hugs__total">
+        <svg class="hugs__heart" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 28C5 20.5 2 15.2 2 10.6 2 6.6 5.1 3.6 9 3.6c2.9 0 5.2 1.6 7 4 1.8-2.4 4.1-4 7-4 3.9 0 7 3 7 7 0 4.6-3 9.9-14 17.4z"/></svg>
+        <span class="hugs__count">0</span> Capy Hugs
+      </p>
+      <p class="hugs__note">One hug for every friend who stops by</p>
+    </div>
     <img class="footer__logo"
       src="assets/brand/tinymana-600.webp"
       srcset="assets/brand/tinymana-300.webp 300w, assets/brand/tinymana-600.webp 600w"
       sizes="240px" width="600" height="154" alt="Tiny Mana Studios" loading="lazy" decoding="async">
-    <p>Made with sunshine by Tiny Mana Studios</p>
+    <p>Made with Magic by Tiny Mana Studios</p>
   </footer>
+
+  <script>
+    // Capy Hugs: counts one hug per browser per day and shows the total.
+    // Stored in the studio's Supabase project (tiny-mana-jams), table capyclub_hugs.
+    // The page can only add a hug or read the total. Nothing about the visitor is sent or kept.
+    (function () {
+      var box = document.querySelector('[data-hugs]');
+      if (!box || !window.fetch) return;
+      var api = 'https://epvpekylasvxoipxyvku.supabase.co/rest/v1/rpc/';
+      var key = 'sb_publishable_TLoH_YF1GCoDR4ts-hPLnQ_N12xZ-YT';
+      var today = new Date().toISOString().slice(0, 10);
+      var counted = false;
+      try { counted = localStorage.getItem('capyclub-hug-day') === today; } catch (e) {}
+      fetch(api + (counted ? 'capyclub_hug_count' : 'capyclub_hug'), {
+        method: 'POST',
+        headers: { apikey: key, 'Content-Type': 'application/json' },
+        body: '{}'
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (n) {
+          if (typeof n !== 'number') return;
+          box.querySelector('.hugs__count').textContent = n.toLocaleString();
+          box.hidden = false;
+          if (!counted) {
+            box.classList.add('hugs--new');
+            try { localStorage.setItem('capyclub-hug-day', today); } catch (e) {}
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>

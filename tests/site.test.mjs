@@ -138,3 +138,11 @@ test('docs/ (what GitHub Pages publishes) matches a fresh build', () => {
 test('the stylesheet link carries a version that changes with the CSS', () => {
   assert.match(html, /<link rel="stylesheet" href="styles\.css\?v=[0-9a-f]{10}">/);
 });
+
+test('Capy Hugs counter starts hidden and only calls the two hug functions', () => {
+  assert.match(html, /<div class="hugs" data-hugs hidden>/);
+  assert.match(html, /Capy Hugs/);
+  const calls = [...html.matchAll(/rpc\/'|'(capyclub_[a-z_]+)'/g)].map((m) => m[1]).filter(Boolean);
+  assert.deepEqual([...new Set(calls)].sort(), ['capyclub_hug', 'capyclub_hug_count']);
+  assert.ok(!/service_role|sb_secret_/.test(html), 'no secret keys in the page');
+});

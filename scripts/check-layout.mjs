@@ -45,6 +45,10 @@ try {
     await page.route(/^https:\/\/(?!localhost)/, (route) =>
       route.fulfill({ contentType: 'text/html', body: '<title>game</title>' }),
     );
+    // Stand-in for the Capy Hugs counter (registered last, so it wins over the catch-all above).
+    await page.route(/supabase\.co\/rest\/v1\/rpc\/capyclub_hug/, (route) =>
+      route.fulfill({ contentType: 'application/json', body: '1234' }),
+    );
     const bad = [];
     page.on('response', (r) => r.status() >= 400 && bad.push(`${r.status()} ${r.url()}`));
     await page.goto(url, { waitUntil: 'networkidle' });
@@ -76,6 +80,8 @@ try {
       });
       return { scrollWidth: document.documentElement.scrollWidth, vw, overflow, broken, buttons, soonFocusable, playTops };
     });
+    const hugs = await page.locator('.hugs').innerText().catch(() => '');
+    if (!hugs.includes('1,234') || !hugs.includes('Capy Hugs')) fail(`${name}: Capy Hugs counter did not show (got "${hugs}")`);
     if (report.scrollWidth > report.vw) fail(`${name}: page scrolls sideways (${report.scrollWidth} > ${report.vw})`);
     if (report.overflow.length) fail(`${name}: elements past the edge: ${report.overflow.join(', ')}`);
     if (report.broken.length) fail(`${name}: images did not load: ${report.broken.join(', ')}`);
