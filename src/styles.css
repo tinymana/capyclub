@@ -329,39 +329,107 @@ svg {
 
 /* ---------- Layout by screen size ---------- */
 
-/* Tablet portrait (e.g. iPad mini 744px): cards become wide rows */
-@media (min-width: 600px) and (max-width: 899.98px) {
+/* Phones: compact side-by-side cards, art on the left, stacked one per row */
+@media (max-width: 599.98px) {
+  .games__list {
+    gap: 16px;
+  }
   .card {
     flex-direction: row;
+    border-radius: 20px;
+    box-shadow: 0 6px 0 var(--ink);
   }
   .card__scene {
-    flex: 0 0 44%;
+    flex: 0 0 42%;
     aspect-ratio: auto;
-    min-height: 210px;
+    min-height: 148px;
+    padding: 8px;
     border-bottom: 0;
     border-right: 4px solid var(--ink);
+  }
+  .card__art {
+    inset: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+  }
+  .card__icon {
+    width: 58%;
+  }
+  .card__body {
+    gap: 6px;
+    padding: 12px 14px 14px;
+    min-width: 0;
+  }
+  .card__title {
+    font-size: 1.35rem;
+  }
+  .card__copy {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+  .play-button,
+  .unavailable {
+    min-height: 48px;
+    margin-top: 4px;
+    padding: 0 14px;
+  }
+  .play-button {
+    font-size: 1.3rem;
+    border-width: 3px;
+    box-shadow: 0 4px 0 var(--ink);
+  }
+  .unavailable {
+    font-size: 1rem;
+  }
+  .play-button::after {
+    border-radius: 16px;
+  }
+  .badge {
+    top: 8px;
+    left: 8px;
+    padding: 4px 10px 5px;
+    font-size: 0.85rem;
+    border-width: 2px;
   }
 }
 
-/* Wide screens (iPad mini landscape, laptops): three playable cards across */
-@media (min-width: 900px) {
-  .games--playable .games__list {
+/* Tablets and up (iPad mini portrait 744px and wider): tiles, three across */
+@media (min-width: 600px) {
+  .games__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    gap: 16px;
   }
+  /* The two Coming Soon tiles match the playable tiles' size and sit centred */
   .games--soon .games__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .games--soon .card {
+    flex: 0 0 calc((100% - 32px) / 3);
+  }
+  .card__body {
+    gap: 8px;
+    padding: 14px 16px 18px;
+  }
+  .card__title {
+    font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  }
+  .card__copy {
+    font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+  }
+  .play-button {
+    font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+    padding: 0 16px;
+  }
+}
+
+@media (min-width: 900px) {
+  .games__list {
     gap: 24px;
   }
   .games--soon .card {
-    flex-direction: row;
-  }
-  .games--soon .card__scene {
-    flex: 0 0 42%;
-    aspect-ratio: auto;
-    min-height: 190px;
-    border-bottom: 0;
-    border-right: 4px solid var(--ink);
+    flex-basis: calc((100% - 48px) / 3);
   }
 }
 
@@ -481,7 +549,7 @@ svg {
   border: 2px solid var(--ink);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 600px) {
   .welcome__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
