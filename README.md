@@ -1,6 +1,6 @@
 # Capy Club
 
-The homepage for the Capy games from Tiny Mana Studios. Kids pick a game and press **Play**, which opens that game's own site. CAPY KART, CAPY FISH and CAPY CAFE each stay on their own site; CAPY DRAW and CAPY BEAT show as Coming Soon.
+The homepage for the Capy games from Tiny Mana Studios. Kids pick a game and press **Play**, which opens that game's own site. CAPY KART, CAPY FISH and CAPY CAFE each stay on their own site; CAPY DRAW, CAPY BEAT and CAPY TYPE show as Coming Soon.
 
 Live address: **https://www.capyclub.games/** (capyclub.games redirects there). It's a small static site: plain HTML and CSS built by a short Node script. There are no accounts, no database and no client-side JavaScript. All paths are relative, so it works at the root of a domain or under a project subdirectory like `https://tinymana.github.io/capyclub/`.
 
@@ -37,7 +37,7 @@ If a playable game has an empty `url`, it stays in **Play now** with a "Link una
 
 | What | File | Notes |
 | --- | --- | --- |
-| Hero scene | `src/assets/brand/world-800.webp`, `-1280`, `-1672` | 16:9 key art without a wordmark. Keep all three sizes. |
+| Page background | `src/assets/brand/world-800.webp`, `-1280`, `-1672` | 16:9 world art without a wordmark, shown behind the whole page. Keep all three sizes. |
 | Capy Club logo | `src/assets/brand/capy-club-logo-360.webp`, `-640` | Transparent; this is the page heading (alt text "Capy Club"). |
 | Game logos | `src/assets/games/<id>-logo.webp` | Transparent; point the game's `art` at the file. Any shape fits the card. |
 | Card backgrounds | `src/assets/scenes/<id>-start.webp` (Kart, Fish, Café), `draw.svg`, `beat.svg` | Kart, Fish and Café use their start-screen art (960×600, no menu buttons). Point the game's `scene` at a new file to swap it. The logo position on each tile is set by `--logo-x`, `--logo-y` and `--logo-w` in `src/styles.css`. |
@@ -56,7 +56,7 @@ npm run check:layout  # browser checks at phone, tablet and desktop sizes
 npm run check         # both
 ```
 
-`npm test` checks that the five games are listed in order with exact names, URLs are real `https://` game addresses, Play links open in the same tab and name their game, Coming Soon cards have nothing to click, missing URLs show "Link unavailable", and every asset path is relative and exists.
+`npm test` checks that the six games are listed in order with exact names, URLs are real `https://` game addresses, Play links open in the same tab and name their game, Coming Soon cards have nothing to click, missing URLs show "Link unavailable", and every asset path is relative and exists.
 
 `npm run check:layout` serves the site under `/capyclub/` and, at iPhone SE (320), iPhone portrait (390), iPad mini portrait (744) and landscape (1133), and desktop (1440) widths, checks for sideways overflow, broken images, 44px+ Play buttons, keyboard order and visible focus, that tapping each card opens the right game in the same tab, and that Coming Soon cards go nowhere. It also checks that reduced motion turns animations off. Screenshots go to `checks/screenshots/`. It needs Playwright's Chromium the first time: `npm install && npx playwright install chromium`.
 

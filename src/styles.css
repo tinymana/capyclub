@@ -39,8 +39,7 @@ body {
   min-height: 100vh;
   font-family: var(--body);
   color: var(--ink);
-  background: linear-gradient(180deg, #8fe6ff 0, #c8f4ff 45%, var(--sand) 100%) no-repeat;
-  background-color: var(--sand);
+  background: #7fd8ff;
 }
 
 img,
@@ -60,78 +59,75 @@ svg {
   border: 0;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Backdrop and masthead ---------- */
 
-.hero {
-  position: relative;
-  height: clamp(250px, 38vw, 430px);
+/* The Capy Club world art fills the window behind everything and stays put while
+   the page scrolls. A fixed element (not background-attachment) so it also works on iPad. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   overflow: hidden;
-  border-bottom: 5px solid var(--ink);
-  background: var(--aqua);
+  background: #7fd8ff;
 }
 
-.hero__world {
-  position: absolute;
-  inset: 0;
+.backdrop__art {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 40%;
+  object-position: 50% 45%;
 }
 
-.hero::after {
-  /* soft fade so the tagline reads on top of the busy art */
+.backdrop::after {
+  /* keeps the art vivid at the top and calms it down behind the cards */
   content: "";
   position: absolute;
-  inset: auto 0 0;
-  height: 40%;
-  background: linear-gradient(180deg, transparent, rgba(59, 19, 82, 0.35));
-  pointer-events: none;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(20, 60, 110, 0) 0%, rgba(20, 60, 110, 0.12) 28%, rgba(42, 14, 70, 0.5) 100%);
 }
 
-.hero__content {
-  position: relative;
-  z-index: 1;
-  height: 100%;
+.masthead {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(6px, 1.2vw, 12px);
-  padding: 12px max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left));
+  gap: clamp(8px, 1.4vw, 14px);
+  padding: clamp(18px, 4vw, 40px) max(16px, env(safe-area-inset-right)) 4px max(16px, env(safe-area-inset-left));
   text-align: center;
 }
 
-.hero__title {
+.masthead__title {
   margin: 0;
   line-height: 0;
 }
 
-.hero__logo {
-  width: 190px;
+.masthead__logo {
+  width: 210px;
   height: auto;
-  filter: drop-shadow(0 6px 0 rgba(59, 19, 82, 0.35));
+  filter: drop-shadow(0 8px 14px rgba(42, 14, 70, 0.45));
 }
 
-.hero__tagline {
+.masthead__tagline {
   margin: 0;
-  padding: 0.3em 0.95em 0.35em;
+  padding: 0.35em 1.1em 0.4em;
   font-family: var(--display);
-  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
   letter-spacing: 0.02em;
   color: #fff;
-  background: var(--ink);
-  border: 3px solid #fff;
+  background: rgba(42, 14, 70, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.85);
   border-radius: 999px;
-  box-shadow: 0 4px 0 rgba(59, 19, 82, 0.4);
+  box-shadow: 0 6px 18px rgba(42, 14, 70, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 @media (min-width: 600px) {
-  .hero__logo { width: 250px; }
+  .masthead__logo { width: 270px; }
 }
 
 @media (min-width: 900px) {
-  .hero__logo { width: 300px; }
+  .masthead__logo { width: 330px; }
 }
 
 /* ---------- Page and sections ---------- */
@@ -201,6 +197,7 @@ svg {
 .card--cafe { --scene-color: #ffd1e8; }
 .card--draw { --scene-color: #e9ddff; }
 .card--beat { --scene-color: #5a2590; }
+.card--type { --scene-color: #7fd8ff; }
 
 .card__art {
   /* The game logo sits on its start-screen art. Each game can move it with
@@ -219,6 +216,9 @@ svg {
 /* Logo placement follows the start screens (top right, clear of the characters) */
 .card--kart { --logo-x: 79%; --logo-y: 21%; --logo-w: 40%; --scene-pos: 40% 50%; }
 .card--fish { --logo-x: 71%; --logo-y: 38%; --logo-w: 52%; --scene-pos: 30% 50%; }
+.card--draw { --scene-pos: 22% 50%; }
+.card--beat { --scene-pos: 24% 50%; }
+.card--type { --scene-pos: 30% 50%; }
 .card--cafe { --logo-x: 73%; --logo-y: 36%; --logo-w: 48%; --scene-pos: 35% 50%; }
 
 .card__icon {
@@ -406,15 +406,6 @@ svg {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
-  /* The two Coming Soon tiles match the playable tiles' size and sit centred */
-  .games--soon .games__list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .games--soon .card {
-    flex: 0 0 calc((100% - 32px) / 3);
-  }
   .card__body {
     gap: 8px;
     padding: 14px 16px 18px;
@@ -434,9 +425,6 @@ svg {
 @media (min-width: 900px) {
   .games__list {
     gap: 24px;
-  }
-  .games--soon .card {
-    flex-basis: calc((100% - 48px) / 3);
   }
 }
 
@@ -572,7 +560,9 @@ svg {
   padding: 36px 16px 40px;
   text-align: center;
   font-size: 0.98rem;
-  color: var(--ink-soft);
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(42, 14, 70, 0.8);
 }
 
 .footer p {
@@ -593,7 +583,7 @@ svg {
     transform: translateY(3px);
     box-shadow: 0 4px 0 var(--ink);
   }
-  .hero__logo {
+  .masthead__logo {
     animation: bob 4s ease-in-out infinite;
   }
   @keyframes bob {

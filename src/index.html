@@ -23,21 +23,22 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="hero">
-    <img class="hero__world"
+  <div class="backdrop" aria-hidden="true">
+    <img class="backdrop__art"
       src="assets/brand/world-1280.webp"
       srcset="assets/brand/world-800.webp 800w, assets/brand/world-1280.webp 1280w, assets/brand/world-1672.webp 1672w"
       sizes="100vw" width="1672" height="941" alt="" fetchpriority="high" decoding="async">
-    <div class="hero__content">
-      <h1 class="hero__title">
-        <img class="hero__logo"
-          src="assets/brand/capy-club-logo-640.webp"
-          srcset="assets/brand/capy-club-logo-360.webp 360w, assets/brand/capy-club-logo-640.webp 640w"
-          sizes="(min-width: 900px) 300px, (min-width: 600px) 250px, 190px"
-          width="640" height="508" alt="Capy Club">
-      </h1>
-      <p class="hero__tagline">Pick a game. Bring a friend.</p>
-    </div>
+  </div>
+
+  <header class="masthead">
+    <h1 class="masthead__title">
+      <img class="masthead__logo"
+        src="assets/brand/capy-club-logo-640.webp"
+        srcset="assets/brand/capy-club-logo-360.webp 360w, assets/brand/capy-club-logo-640.webp 640w"
+        sizes="(min-width: 900px) 330px, (min-width: 600px) 270px, 210px"
+        width="640" height="508" alt="Capy Club">
+    </h1>
+    <p class="masthead__tagline">Pick a game. Bring a friend.</p>
   </header>
 
   <main class="page">

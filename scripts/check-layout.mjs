@@ -61,7 +61,7 @@ try {
     const report = await page.evaluate(() => {
       const vw = document.documentElement.clientWidth;
       const overflow = [...document.querySelectorAll('body *')]
-        .filter((el) => !el.closest('.visually-hidden') && !el.matches('.hero__world'))
+        .filter((el) => !el.closest('.visually-hidden') && !el.closest('.backdrop'))
         .filter((el) => {
           const r = el.getBoundingClientRect();
           return r.width > 0 && (r.right > vw + 0.5 || r.left < -0.5);

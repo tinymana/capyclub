@@ -17,6 +17,7 @@ const EXPECTED = [
   ['CAPY CAFE', 'playable', 'Blend smoothies, serve customers, and decorate your café.'],
   ['CAPY DRAW', 'coming-soon', 'A place to draw and doodle with Capy.'],
   ['CAPY BEAT', 'coming-soon', 'Tap along to the beat with Capy.'],
+  ['CAPY TYPE', 'coming-soon', 'Learn your way around the keyboard with Capy.'],
 ];
 
 // Build once into a temp folder for the HTML checks.
@@ -32,7 +33,7 @@ const sectionHtml = (id) => {
 };
 const cards = (section) => section.match(/<li class="card[\s\S]*?<\/li>/g) ?? [];
 
-test('registry lists the five games in order with exact names and copy', () => {
+test('registry lists the six games in order with exact names and copy', () => {
   assert.deepEqual(
     games.map((g) => [g.title, g.status, g.description]),
     EXPECTED,
@@ -82,7 +83,7 @@ test('Coming Soon cards are visible and have nothing to click or focus', () => {
   const list = cards(sectionHtml('coming-soon'));
   assert.deepEqual(
     list.map((c) => c.match(/<h3[^>]*>([^<]+)<\/h3>/)[1]),
-    ['CAPY DRAW', 'CAPY BEAT'],
+    ['CAPY DRAW', 'CAPY BEAT', 'CAPY TYPE'],
   );
   for (const card of list) {
     assert.ok(card.includes('<p class="badge">Coming Soon</p>'));

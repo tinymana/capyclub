@@ -8,7 +8,7 @@
 //   url         the game's own published https:// address ('' if it has none yet)
 //   art         optional illustration shown on the card, relative to src/ ('' for none)
 //   scene       background behind the art (e.g. the game's start screen), relative to src/
-//   icon        fallback icon when there is no art: 'kart' | 'fish' | 'cafe' | 'draw' | 'beat'
+//   icon        optional placeholder icon when there is no art: 'kart' | 'fish' | 'cafe' | 'draw' | 'beat' ('' for none)
 //
 // To launch a Coming Soon game: set status to 'playable' and fill in url.
 // A playable game with an empty url stays in the Play section and shows "Link unavailable".
@@ -51,8 +51,8 @@ export const games = [
     status: 'coming-soon',
     url: '',
     art: '',
-    scene: 'assets/scenes/draw.svg',
-    icon: 'draw',
+    scene: 'assets/scenes/draw.webp',
+    icon: '',
   },
   {
     id: 'beat',
@@ -61,7 +61,17 @@ export const games = [
     status: 'coming-soon',
     url: '',
     art: '',
-    scene: 'assets/scenes/beat.svg',
-    icon: 'beat',
+    scene: 'assets/scenes/beat.webp',
+    icon: '',
+  },
+  {
+    id: 'type',
+    title: 'CAPY TYPE',
+    description: 'Learn your way around the keyboard with Capy.',
+    status: 'coming-soon',
+    url: '',
+    art: '',
+    scene: 'assets/scenes/type.webp',
+    icon: '',
   },
 ];

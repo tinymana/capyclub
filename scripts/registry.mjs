@@ -56,7 +56,8 @@ export function validateGames(games, srcDir) {
       if (/^([a-z]+:|\/)/i.test(p)) errors.push(`${where}: ${key} must be a relative path inside src/`);
       else if (srcDir && !existsSync(join(srcDir, p))) errors.push(`${where}: ${key} file not found: src/${p}`);
     }
-    if (!g.art && !ICONS.includes(g.icon)) errors.push(`${where}: needs art or an icon (${ICONS.join(', ')})`);
+    if (g.icon && !ICONS.includes(g.icon)) errors.push(`${where}: icon must be one of ${ICONS.join(', ')}`);
+    if (!g.art && !g.scene && !g.icon) errors.push(`${where}: needs art, a scene or an icon`);
   });
   return { errors, warnings, missingUrls };
 }
@@ -97,7 +98,7 @@ function sceneHtml(g, srcDir) {
     const dims = size ? ` width="${size.width}" height="${size.height}"` : '';
     art = `<img class="card__art" src="${esc(g.art)}" alt=""${dims} loading="lazy" decoding="async">`;
   } else {
-    art = iconSvg(g.icon);
+    art = g.icon ? iconSvg(g.icon) : '';
   }
   return `<div class="card__scene"${style}>${art}</div>`;
 }
