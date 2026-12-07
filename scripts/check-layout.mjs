@@ -1,5 +1,5 @@
 // Browser checks for the built site (run `npm run build` first, or use `npm run check:layout`).
-// Serves dist/ under /capyclub/ like GitHub Pages, then at each screen size checks:
+// Serves docs/ under /capyclub/ like GitHub Pages, then at each screen size checks:
 // no sideways overflow, all images load, touch-sized Play controls, keyboard order,
 // Coming Soon cards have nothing focusable, and each Play link opens its game in the same tab.
 // Screenshots go to checks/screenshots/.
