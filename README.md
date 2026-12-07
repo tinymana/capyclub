@@ -2,7 +2,7 @@
 
 The homepage for the Capy games from Tiny Mana Studios. Kids pick a game and press **Play**, which opens that game's own site. CAPY KART, CAPY FISH and CAPY CAFE each stay on their own site; CAPY DRAW and CAPY BEAT show as Coming Soon.
 
-Live address: **https://capyclub.games/** (once published). It's a small static site: plain HTML and CSS built by a short Node script. There are no accounts, no database and no client-side JavaScript. All paths are relative, so it works at the root of a domain or under a project subdirectory like `https://tinymana.github.io/capyclub/`.
+Live address: **https://www.capyclub.games/** (capyclub.games redirects there). It's a small static site: plain HTML and CSS built by a short Node script. There are no accounts, no database and no client-side JavaScript. All paths are relative, so it works at the root of a domain or under a project subdirectory like `https://tinymana.github.io/capyclub/`.
 
 ## Run it locally
 
@@ -64,29 +64,16 @@ npm run check         # both
 
 The site builds to `dist/`, which is what gets published.
 
-**GitHub Pages at capyclub.games:**
+**GitHub Pages at www.capyclub.games:**
 
-The site's address is **https://capyclub.games/**. `src/CNAME` holds the domain and the build copies it into `dist/`. The canonical link and share-preview tags in `src/index.html` use the same address, so update all three together if the domain ever changes.
+The site's address is **https://www.capyclub.games/**; capyclub.games and tinymana.github.io/capyclub redirect there. The domain is set in repo Settings → Pages → Custom domain. `src/CNAME` and the canonical link and share-preview tags in `src/index.html` use the same address, so update all of them together if the domain ever changes.
 
-One-time setup:
+Pages settings (one time):
 
-1. **Verify the domain** (recommended, protects against takeover): GitHub → your account or the tinymana organization → Settings → Pages → Add a domain → `capyclub.games`, then add the TXT record GitHub shows at your domain registrar.
-2. **DNS at your registrar:**
-
-   | Type | Host | Value |
-   | --- | --- | --- |
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
-   | AAAA | `@` | `2606:50c0:8000::153` |
-   | AAAA | `@` | `2606:50c0:8001::153` |
-   | AAAA | `@` | `2606:50c0:8002::153` |
-   | AAAA | `@` | `2606:50c0:8003::153` |
-   | CNAME | `www` | `tinymana.github.io` |
-
-   With the `www` record in place, www.capyclub.games redirects to capyclub.games.
-3. Repo **Settings → Pages → Source: GitHub Actions**, then set **Custom domain** to `capyclub.games`. Once the DNS check passes and the certificate is issued (DNS can take up to 24 hours), tick **Enforce HTTPS**.
+- **Source: GitHub Actions.** Not "Deploy from a branch", which publishes this README as the website instead of the built site.
+- **Custom domain:** `www.capyclub.games`, with **Enforce HTTPS** ticked.
+- DNS at the registrar: four A records for `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`), optional AAAA records for `@` (`2606:50c0:8000::153` to `2606:50c0:8003::153`), and a CNAME for `www` pointing at `tinymana.github.io`.
+- Verify the domain under your account or organization's Settings → Pages to protect it from takeover.
 
 To publish: **Actions → Publish to GitHub Pages → Run workflow.** It runs the tests, builds and deploys. The workflow runs only when started by hand; to publish on every push to `main`, add a `push` trigger in `.github/workflows/pages.yml` (see the comment at the top).
 

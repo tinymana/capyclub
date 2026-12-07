@@ -444,8 +444,41 @@ svg {
   color: var(--ink-soft);
 }
 
-.welcome__grownups strong {
+.welcome__grownups p {
+  margin: 4px 0 10px;
+}
+
+.welcome__grownups-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
   color: var(--ink);
+}
+
+.promises {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.promises li {
+  position: relative;
+  padding-left: 32px;
+}
+
+.promises li::before {
+  /* green check badge */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  border: 2px solid var(--ink);
 }
 
 @media (min-width: 900px) {

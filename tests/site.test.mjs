@@ -102,15 +102,20 @@ test('every local asset the page and stylesheet use exists in the build', () => 
   for (const m of html.matchAll(/srcset="([^"]+)"/g)) m[1].split(',').forEach((p) => refs.add(p.trim().split(/\s+/)[0]));
   for (const m of html.matchAll(/url\('([^']+)'\)/g)) refs.add(m[1]);
   for (const m of css.matchAll(/url\("([^"]+)"\)/g)) refs.add(m[1]);
-  const local = [...refs].filter((r) => !/^https?:/.test(r));
+  const local = [...refs].filter((r) => !/^(https?|data):/.test(r));
   assert.ok(local.length > 10);
   for (const r of local) assert.ok(existsSync(join(out, r)), `missing asset: ${r}`);
 });
 
 test('custom domain is set and the share image exists', () => {
-  assert.equal(readFileSync(join(out, 'CNAME'), 'utf8').trim(), 'capyclub.games');
-  const og = html.match(/<meta property="og:image" content="https:\/\/capyclub\.games\/([^"]+)"/);
-  assert.ok(og, 'og:image uses the capyclub.games address');
+  assert.equal(readFileSync(join(out, 'CNAME'), 'utf8').trim(), 'www.capyclub.games');
+  const og = html.match(/<meta property="og:image" content="https:\/\/www\.capyclub\.games\/([^"]+)"/);
+  assert.ok(og, 'og:image uses the www.capyclub.games address');
   assert.ok(existsSync(join(out, og[1])), `share image missing: ${og[1]}`);
-  assert.match(html, /<link rel="canonical" href="https:\/\/capyclub\.games\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.capyclub\.games\/">/);
+});
+
+test('the grown-ups promises are on the page', () => {
+  assert.match(html, /No ads, no loot boxes and nothing to buy with real money\./);
+  assert.match(html, /No email needed and no typed chat\./);
 });
