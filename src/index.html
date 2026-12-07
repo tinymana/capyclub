@@ -86,7 +86,7 @@
     <div class="hugs" data-hugs hidden>
       <p class="hugs__total">
         <svg class="hugs__heart" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 28C5 20.5 2 15.2 2 10.6 2 6.6 5.1 3.6 9 3.6c2.9 0 5.2 1.6 7 4 1.8-2.4 4.1-4 7-4 3.9 0 7 3 7 7 0 4.6-3 9.9-14 17.4z"/></svg>
-        <span class="hugs__count">0</span> Capy Hugs
+        <span class="hugs__count">0</span> <span class="hugs__label">Capy Hugs</span>
       </p>
       <p class="hugs__note">One hug for every friend who stops by</p>
     </div>
@@ -118,6 +118,7 @@
         .then(function (n) {
           if (typeof n !== 'number') return;
           box.querySelector('.hugs__count').textContent = n.toLocaleString();
+          box.querySelector('.hugs__label').textContent = n === 1 ? 'Capy Hug' : 'Capy Hugs';
           box.hidden = false;
           if (!counted) {
             box.classList.add('hugs--new');
