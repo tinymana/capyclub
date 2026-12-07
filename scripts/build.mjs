@@ -1,6 +1,7 @@
 // Builds the static site into docs/ (or the folder given as the first argument).
 // GitHub Pages publishes docs/ from the main branch, so commit docs/ after building.
 // Usage: node scripts/build.mjs [outDir]
+import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -17,7 +18,12 @@ export async function build(outDir = join(root, 'docs'), { quiet = false } = {})
 
   const template = readFileSync(join(srcDir, 'index.html'), 'utf8');
   if (!template.includes('<!-- GAMES -->')) throw new Error('src/index.html is missing the <!-- GAMES --> marker');
-  const html = template.replace('<!-- GAMES -->', renderSections(games, srcDir));
+  // Version the stylesheet link by its content, so browsers and GitHub's cache never pair
+  // a new page with an old stylesheet after an update.
+  const cssVersion = createHash('sha1').update(readFileSync(join(srcDir, 'styles.css'))).digest('hex').slice(0, 10);
+  const html = template
+    .replace('<!-- GAMES -->', renderSections(games, srcDir))
+    .replace('href="styles.css"', `href="styles.css?v=${cssVersion}"`);
 
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });

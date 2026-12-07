@@ -103,7 +103,7 @@ test('every local asset the page and stylesheet use exists in the build', () => 
   for (const m of html.matchAll(/srcset="([^"]+)"/g)) m[1].split(',').forEach((p) => refs.add(p.trim().split(/\s+/)[0]));
   for (const m of html.matchAll(/url\('([^']+)'\)/g)) refs.add(m[1]);
   for (const m of css.matchAll(/url\("([^"]+)"\)/g)) refs.add(m[1]);
-  const local = [...refs].filter((r) => !/^(https?|data):/.test(r));
+  const local = [...refs].filter((r) => !/^(https?|data):/.test(r)).map((r) => r.split('?')[0]);
   assert.ok(local.length > 10);
   for (const r of local) assert.ok(existsSync(join(out, r)), `missing asset: ${r}`);
 });
@@ -133,4 +133,8 @@ test('docs/ (what GitHub Pages publishes) matches a fresh build', () => {
   for (const f of list(out)) {
     assert.ok(readFileSync(join(docs, f)).equals(readFileSync(join(out, f))), `docs/${f} is out of date: run npm run build and commit docs/`);
   }
+});
+
+test('the stylesheet link carries a version that changes with the CSS', () => {
+  assert.match(html, /<link rel="stylesheet" href="styles\.css\?v=[0-9a-f]{10}">/);
 });
