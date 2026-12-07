@@ -27,9 +27,9 @@ Current destinations:
 | --- | --- |
 | CAPY KART | `https://www.capykart.com/play/` |
 | CAPY FISH | `https://tinymana.github.io/Capyfish/play/` |
-| CAPY CAFE | *empty: not published yet* |
+| CAPY CAFE | `https://tinymana.github.io/Capycafe/` |
 
-If a playable game has an empty `url`, it stays in **Play now** with a "Link unavailable" message, so it never looks like a Coming Soon game. Once Capy Café is deployed, paste its address into `url` and rebuild.
+If a playable game has an empty `url`, it stays in **Play now** with a "Link unavailable" message, so it never looks like a Coming Soon game.
 
 **Launch a Coming Soon game:** change its `status` from `'coming-soon'` to `'playable'` and fill in `url`. Add `art` too if you have a logo.
 

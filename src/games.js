@@ -39,7 +39,7 @@ export const games = [
     title: 'CAPY CAFE',
     description: 'Blend smoothies, serve customers, and decorate your café.',
     status: 'playable',
-    url: '', // Not published yet. Add the live address here once Capy Café is deployed.
+    url: 'https://tinymana.github.io/Capycafe/',
     art: 'assets/games/cafe-logo.webp',
     scene: 'assets/scenes/cafe.svg',
     icon: 'cafe',
