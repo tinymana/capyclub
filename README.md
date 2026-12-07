@@ -27,7 +27,7 @@ Current destinations:
 | --- | --- |
 | CAPY KART | `https://www.capykart.com/play/` |
 | CAPY FISH | `https://tinymana.github.io/Capyfish/play/` |
-| CAPY CAFE | `https://tinymana.github.io/Capycafe/` |
+| CAPY CAFE | `https://tinymana.github.io/Capycafe/play/` |
 
 If a playable game has an empty `url`, it stays in **Play now** with a "Link unavailable" message, so it never looks like a Coming Soon game.
 
