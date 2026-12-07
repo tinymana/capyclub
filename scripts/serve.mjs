@@ -1,5 +1,5 @@
-// Tiny static server for previewing dist/.
-// Usage: node scripts/serve.mjs [--port 4173] [--base /capyclub/] [--dir dist]
+// Tiny static server for previewing docs/ (the built site).
+// Usage: node scripts/serve.mjs [--port 4173] [--base /capyclub/] [--dir docs]
 // --base serves the site under a subdirectory, the way GitHub Pages serves a project site.
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
@@ -18,7 +18,7 @@ const TYPES = {
 };
 
 export function startServer({ port = 4173, base = '/', dir } = {}) {
-  const root = resolve(dir ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'dist'));
+  const root = resolve(dir ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'docs'));
   if (!base.startsWith('/')) base = `/${base}`;
   if (!base.endsWith('/')) base = `${base}/`;
   const server = createServer((req, res) => {

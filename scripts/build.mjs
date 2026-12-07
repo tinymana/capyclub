@@ -1,4 +1,5 @@
-// Builds the static site into dist/ (or the folder given as the first argument).
+// Builds the static site into docs/ (or the folder given as the first argument).
+// GitHub Pages publishes docs/ from the main branch, so commit docs/ after building.
 // Usage: node scripts/build.mjs [outDir]
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -8,7 +9,7 @@ import { renderSections, validateGames } from './registry.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = join(root, 'src');
 
-export async function build(outDir = join(root, 'dist'), { quiet = false } = {}) {
+export async function build(outDir = join(root, 'docs'), { quiet = false } = {}) {
   // Cache-bust the import so tests and watch runs always read the current registry.
   const { games } = await import(`${pathToFileURL(join(srcDir, 'games.js'))}?t=${Date.now()}`);
   const { errors, warnings, missingUrls } = validateGames(games, srcDir);

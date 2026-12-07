@@ -9,7 +9,7 @@ Live address: **https://www.capyclub.games/** (capyclub.games redirects there). 
 Needs Node 20 or newer. There are no runtime dependencies.
 
 ```bash
-npm run preview          # builds dist/ and serves it at http://localhost:4173/
+npm run preview          # builds docs/ and serves it at http://localhost:4173/
 npm run preview:subdir   # same, but under http://localhost:4173/capyclub/ (like GitHub Pages)
 ```
 
@@ -62,22 +62,17 @@ npm run check         # both
 
 ## Publish
 
-The site builds to `dist/`, which is what gets published.
+The built site lives in **`docs/`** on `main`, and GitHub Pages publishes that folder directly. There's no publishing workflow to run.
 
-**GitHub Pages at www.capyclub.games:**
+**To publish a change:** edit, run `npm run build`, then commit and push, including `docs/`. GitHub updates www.capyclub.games a minute or two later. `npm test` fails if `docs/` is out of date with `src/`, so a forgotten build gets caught.
 
-The site's address is **https://www.capyclub.games/**; capyclub.games and tinymana.github.io/capyclub redirect there. The domain is set in repo Settings → Pages → Custom domain. `src/CNAME` and the canonical link and share-preview tags in `src/index.html` use the same address, so update all of them together if the domain ever changes.
+**Pages settings (one time):** Settings → Pages → Build and deployment → Source: **Deploy from a branch**, Branch: **main**, Folder: **/docs**. Custom domain: `www.capyclub.games`, with **Enforce HTTPS** ticked.
 
-Pages settings (one time):
+The address is **https://www.capyclub.games/**; capyclub.games and tinymana.github.io/capyclub redirect there. `src/CNAME` (copied into `docs/`) and the canonical and share-preview tags in `src/index.html` use the same address, so change them together if the domain ever changes.
 
-- **Source: GitHub Actions.** Not "Deploy from a branch", which publishes this README as the website instead of the built site.
-- **Custom domain:** `www.capyclub.games`, with **Enforce HTTPS** ticked.
-- DNS at the registrar: four A records for `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`), optional AAAA records for `@` (`2606:50c0:8000::153` to `2606:50c0:8003::153`), and a CNAME for `www` pointing at `tinymana.github.io`.
-- Verify the domain under your account or organization's Settings → Pages to protect it from takeover.
+DNS at the registrar: four A records for `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`), optional AAAA records for `@` (`2606:50c0:8000::153` to `2606:50c0:8003::153`), and a CNAME for `www` pointing at `tinymana.github.io`. Verify the domain under your account or organization's Settings → Pages to protect it from takeover.
 
-To publish: **Actions → Publish to GitHub Pages → Run workflow.** It runs the tests, builds and deploys. The workflow runs only when started by hand; to publish on every push to `main`, add a `push` trigger in `.github/workflows/pages.yml` (see the comment at the top).
-
-**Any other static host:** run `npm run build` and upload `dist/`.
+**Any other static host:** run `npm run build` and upload `docs/`.
 
 ## Project layout
 
@@ -86,7 +81,7 @@ src/games.js            the game registry (edit this)
 src/index.html          page template; game cards are inserted at <!-- GAMES -->
 src/styles.css          all styles
 src/assets/             artwork, scenes, fonts, icons
-scripts/build.mjs       builds dist/
+scripts/build.mjs       builds docs/ (the published site)
 scripts/registry.mjs    registry checks and card HTML
 scripts/serve.mjs       local preview server
 scripts/check-layout.mjs  browser checks

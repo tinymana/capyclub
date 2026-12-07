@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -119,4 +119,18 @@ test('custom domain is set and the share image exists', () => {
 test('the grown-ups promises are on the page', () => {
   assert.match(html, /No ads, no loot boxes and nothing to buy with real money\./);
   assert.match(html, /No email needed and no typed chat\./);
+});
+
+test('docs/ (what GitHub Pages publishes) matches a fresh build', () => {
+  const list = (dir, base = dir) =>
+    readdirSync(dir).flatMap((f) => {
+      const full = join(dir, f);
+      return statSync(full).isDirectory() ? list(full, base) : [full.slice(base.length + 1)];
+    }).sort();
+  const docs = join(root, 'docs');
+  assert.ok(existsSync(docs), 'docs/ is missing: run npm run build and commit docs/');
+  assert.deepEqual(list(docs), list(out), 'docs/ has different files: run npm run build and commit docs/');
+  for (const f of list(out)) {
+    assert.ok(readFileSync(join(docs, f)).equals(readFileSync(join(out, f))), `docs/${f} is out of date: run npm run build and commit docs/`);
+  }
 });
