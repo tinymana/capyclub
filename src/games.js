@@ -7,7 +7,7 @@
 //   status      'playable' or 'coming-soon'
 //   url         the game's own published https:// address ('' if it has none yet)
 //   art         optional illustration shown on the card, relative to src/ ('' for none)
-//   scene       background scene behind the art, relative to src/
+//   scene       background behind the art (e.g. the game's start screen), relative to src/
 //   icon        fallback icon when there is no art: 'kart' | 'fish' | 'cafe' | 'draw' | 'beat'
 //
 // To launch a Coming Soon game: set status to 'playable' and fill in url.
@@ -21,7 +21,7 @@ export const games = [
     status: 'playable',
     url: 'https://www.capykart.com/play/',
     art: 'assets/games/kart-logo.webp',
-    scene: 'assets/scenes/kart.svg',
+    scene: 'assets/scenes/kart-start.webp',
     icon: 'kart',
   },
   {
@@ -31,7 +31,7 @@ export const games = [
     status: 'playable',
     url: 'https://tinymana.github.io/Capyfish/play/',
     art: 'assets/games/fish-logo.webp',
-    scene: 'assets/scenes/fish.svg',
+    scene: 'assets/scenes/fish-start.webp',
     icon: 'fish',
   },
   {
@@ -41,7 +41,7 @@ export const games = [
     status: 'playable',
     url: 'https://tinymana.github.io/Capycafe/play/',
     art: 'assets/games/cafe-logo.webp',
-    scene: 'assets/scenes/cafe.svg',
+    scene: 'assets/scenes/cafe-start.webp',
     icon: 'cafe',
   },
   {

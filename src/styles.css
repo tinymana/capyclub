@@ -192,7 +192,7 @@ svg {
   place-items: center;
   aspect-ratio: 16 / 10;
   padding: 12px;
-  background: var(--scene, none) center / cover no-repeat, var(--scene-color, var(--aqua));
+  background: var(--scene, none) var(--scene-pos, center) / cover no-repeat, var(--scene-color, var(--aqua));
   border-bottom: 4px solid var(--ink);
 }
 
@@ -203,14 +203,23 @@ svg {
 .card--beat { --scene-color: #5a2590; }
 
 .card__art {
-  /* fills the scene box without changing its size, whatever the art's proportions */
+  /* The game logo sits on its start-screen art. Each game can move it with
+     --logo-x / --logo-y (its centre) and --logo-w (its width). */
   position: absolute;
-  inset: 12px;
-  width: calc(100% - 24px);
-  height: calc(100% - 24px);
+  left: var(--logo-x, 50%);
+  top: var(--logo-y, 50%);
+  width: var(--logo-w, calc(100% - 24px));
+  height: auto;
+  max-height: calc(100% - 16px);
   object-fit: contain;
-  filter: drop-shadow(0 4px 0 rgba(59, 19, 82, 0.25));
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 0 rgba(59, 19, 82, 0.35));
 }
+
+/* Logo placement follows the start screens (top right, clear of the characters) */
+.card--kart { --logo-x: 79%; --logo-y: 21%; --logo-w: 40%; --scene-pos: 40% 50%; }
+.card--fish { --logo-x: 71%; --logo-y: 38%; --logo-w: 52%; --scene-pos: 30% 50%; }
+.card--cafe { --logo-x: 73%; --logo-y: 36%; --logo-w: 48%; --scene-pos: 35% 50%; }
 
 .card__icon {
   width: 42%;
@@ -347,11 +356,9 @@ svg {
     border-bottom: 0;
     border-right: 4px solid var(--ink);
   }
-  .card__art {
-    inset: 8px;
-    width: calc(100% - 16px);
-    height: calc(100% - 16px);
-  }
+  .card--kart { --logo-x: 64%; --logo-y: 17%; --logo-w: 66%; }
+  .card--fish { --logo-x: 56%; --logo-y: 34%; --logo-w: 80%; }
+  .card--cafe { --logo-x: 52%; --logo-y: 79%; --logo-w: 80%; }
   .card__icon {
     width: 58%;
   }

@@ -40,7 +40,7 @@ If a playable game has an empty `url`, it stays in **Play now** with a "Link una
 | Hero scene | `src/assets/brand/world-800.webp`, `-1280`, `-1672` | 16:9 key art without a wordmark. Keep all three sizes. |
 | Capy Club logo | `src/assets/brand/capy-club-logo-360.webp`, `-640` | Transparent; this is the page heading (alt text "Capy Club"). |
 | Game logos | `src/assets/games/<id>-logo.webp` | Transparent; point the game's `art` at the file. Any shape fits the card. |
-| Card scenes | `src/assets/scenes/<id>.svg` | Racetrack, pond, smoothie stand, drawing nook and music stage. Swap for any SVG, WebP or PNG and update `scene`. |
+| Card backgrounds | `src/assets/scenes/<id>-start.webp` (Kart, Fish, Café), `draw.svg`, `beat.svg` | Kart, Fish and Café use their start-screen art (960×600, no menu buttons). Point the game's `scene` at a new file to swap it. The logo position on each tile is set by `--logo-x`, `--logo-y` and `--logo-w` in `src/styles.css`. |
 | Icons | `src/assets/brand/favicon.png`, `apple-touch-icon.png` | 64px and 180px. |
 | Share preview | `src/assets/brand/og-image.jpg` | 1200×630, shown when the link is shared in messages and chats. |
 
