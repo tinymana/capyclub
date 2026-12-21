@@ -1,6 +1,6 @@
 # Capy Club
 
-The homepage for the Capy games from Tiny Mana Studios. Kids pick a game and press **Play**, which opens that game's own site. CAPY KART, CAPY FISH and CAPY CAFE each stay on their own site; CAPY DRAW, CAPY BEAT and CAPY TYPE show as Coming Soon.
+The homepage for the Capy games from Tiny Mana Studios. Kids pick a game and press **Play**, which opens that game's own site. CAPY KART, CAPY FISH, CAPY CAFE and CAPY MART each stay on their own site; CAPY DRAW, CAPY BEAT and CAPY TYPE show as Coming Soon.
 
 Live address: **https://www.capyclub.games/** (capyclub.games redirects there). It's a small static site: plain HTML and CSS built by a short Node script. There are no accounts and no sign-ups. The only script is the small Capy Hugs counter at the bottom of the page. All paths are relative, so it works at the root of a domain or under a project subdirectory like `https://tinymana.github.io/capyclub/`.
 
@@ -28,6 +28,7 @@ Current destinations:
 | CAPY KART | `https://www.capykart.com/play/` |
 | CAPY FISH | `https://tinymana.github.io/Capyfish/play/` |
 | CAPY CAFE | `https://tinymana.github.io/Capycafe/play/` |
+| CAPY MART | `https://tinymana.github.io/KapyMart/play/` |
 
 If a playable game has an empty `url`, it stays in **Play now** with a "Link unavailable" message, so it never looks like a Coming Soon game.
 
@@ -40,7 +41,7 @@ If a playable game has an empty `url`, it stays in **Play now** with a "Link una
 | Page background | `src/assets/brand/world-800.webp`, `-1280`, `-1672` | 16:9 world art without a wordmark, shown behind the whole page. Keep all three sizes. |
 | Capy Club logo | `src/assets/brand/capy-club-logo-360.webp`, `-640` | Transparent; this is the page heading (alt text "Capy Club"). |
 | Game logos | `src/assets/games/<id>-logo.webp` | Transparent; point the game's `art` at the file. Any shape fits the card. |
-| Card backgrounds | `src/assets/scenes/<id>-start.webp` (Kart, Fish, Café), `draw.svg`, `beat.svg` | Kart, Fish and Café use their start-screen art (960×600, no menu buttons). Point the game's `scene` at a new file to swap it. The logo position on each tile is set by `--logo-x`, `--logo-y` and `--logo-w` in `src/styles.css`. |
+| Card backgrounds | `src/assets/scenes/<id>-start.webp` (Kart, Fish, Café, Mart), `draw.svg`, `beat.svg` | Kart, Fish and Café use their start-screen art (960×600, no menu buttons); Mart uses its storefront art. Point the game's `scene` at a new file to swap it. The logo position on each tile is set by `--logo-x`, `--logo-y` and `--logo-w` in `src/styles.css`. |
 | Icons | `src/assets/brand/favicon.png`, `apple-touch-icon.png` | 64px and 180px. |
 | Share preview | `src/assets/brand/og-image.jpg` | 1200×630, shown when the link is shared in messages and chats. |
 

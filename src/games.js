@@ -45,6 +45,16 @@ export const games = [
     icon: 'cafe',
   },
   {
+    id: 'mart',
+    title: 'CAPY MART',
+    description: 'Scan the groceries, make change, and race to check out the customer.',
+    status: 'playable',
+    url: 'https://tinymana.github.io/KapyMart/play/',
+    art: 'assets/games/mart-logo.webp',
+    scene: 'assets/scenes/mart-start.webp',
+    icon: '',
+  },
+  {
     id: 'draw',
     title: 'CAPY DRAW',
     description: 'A place to draw and doodle with Capy.',

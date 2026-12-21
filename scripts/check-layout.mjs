@@ -26,7 +26,7 @@ const playable = games.filter((g) => g.status === 'playable');
 const linked = playable.filter((g) => g.url);
 
 const { server, url } = await startServer({ port: 0, base: '/capyclub/' });
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHROME_PATH ? { executablePath: process.env.PW_CHROME_PATH } : {});
 const failures = [];
 
 // Taps the middle of an element the way a finger would (the card's Play link covers the whole card).
