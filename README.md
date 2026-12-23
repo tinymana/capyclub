@@ -29,7 +29,7 @@ Current destinations:
 | CAPY FISH | `https://tinymana.github.io/Capyfish/play/` |
 | CAPY CAFE | `https://tinymana.github.io/Capycafe/play/` |
 | CAPY MART | `https://tinymana.github.io/KapyMart/play/` |
-| CAPY DIRT | `https://tinymana.github.io/Dirt/play/` |
+| CAPY DIRT | `https://tinymana.github.io/CapyDirt/play/` |
 
 If a playable game has an empty `url`, it stays in **Play now** with a "Link unavailable" message, so it never looks like a Coming Soon game.
 
