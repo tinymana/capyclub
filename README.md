@@ -1,6 +1,6 @@
 # Capy Club
 
-The homepage for the Capy games from Tiny Mana Studios. Kids pick a game and press **Play**, which opens that game's own site. CAPY KART, CAPY FISH, CAPY CAFE and CAPY MART each stay on their own site; CAPY DRAW, CAPY BEAT and CAPY TYPE show as Coming Soon.
+The homepage for the Capy games from Tiny Mana Studios. Kids pick a game and press **Play**, which opens that game's own site. CAPY KART, CAPY FISH, CAPY CAFE, CAPY MART and CAPY DIRT each stay on their own site; CAPY DRAW, CAPY BEAT and CAPY TYPE show as Coming Soon.
 
 Live address: **https://www.capyclub.games/** (capyclub.games redirects there). It's a small static site: plain HTML and CSS built by a short Node script. There are no accounts and no sign-ups. The only script is the small Capy Hugs counter at the bottom of the page. All paths are relative, so it works at the root of a domain or under a project subdirectory like `https://tinymana.github.io/capyclub/`.
 
@@ -29,6 +29,7 @@ Current destinations:
 | CAPY FISH | `https://tinymana.github.io/Capyfish/play/` |
 | CAPY CAFE | `https://tinymana.github.io/Capycafe/play/` |
 | CAPY MART | `https://tinymana.github.io/KapyMart/play/` |
+| CAPY DIRT | `https://tinymana.github.io/Dirt/play/` |
 
 If a playable game has an empty `url`, it stays in **Play now** with a "Link unavailable" message, so it never looks like a Coming Soon game.
 

@@ -198,6 +198,7 @@ svg {
 .card--fish { --scene-color: #3fd0ff; }
 .card--cafe { --scene-color: #ffd1e8; }
 .card--mart { --scene-color: #ffcf8a; }
+.card--dirt { --scene-color: #e0774a; }
 .card--draw { --scene-color: #e9ddff; }
 .card--beat { --scene-color: #5a2590; }
 .card--type { --scene-color: #7fd8ff; }
@@ -224,6 +225,7 @@ svg {
 .card--type { --scene-pos: 30% 50%; }
 .card--cafe { --logo-x: 73%; --logo-y: 36%; --logo-w: 48%; --scene-pos: 35% 50%; }
 .card--mart { --logo-x: 27%; --logo-y: 30%; --logo-w: 42%; --scene-pos: 60% 50%; }
+.card--dirt { --logo-x: 23%; --logo-y: 34%; --logo-w: 38%; --scene-pos: 60% 50%; }
 
 .card__icon {
   width: 42%;
@@ -364,6 +366,7 @@ svg {
   .card--fish { --logo-x: 56%; --logo-y: 34%; --logo-w: 80%; }
   .card--cafe { --logo-x: 52%; --logo-y: 79%; --logo-w: 80%; }
   .card--mart { --logo-x: 50%; --logo-y: 24%; --logo-w: 74%; }
+  .card--dirt { --logo-x: 50%; --logo-y: 27%; --logo-w: 62%; }
   .card__icon {
     width: 58%;
   }

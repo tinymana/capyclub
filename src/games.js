@@ -55,6 +55,16 @@ export const games = [
     icon: '',
   },
   {
+    id: 'dirt',
+    title: 'CAPY DIRT',
+    description: 'Drive the diggers, haul the dirt, and build it with your crew.',
+    status: 'playable',
+    url: 'https://tinymana.github.io/Dirt/play/',
+    art: 'assets/games/dirt-logo.webp',
+    scene: 'assets/scenes/dirt-start.webp',
+    icon: '',
+  },
+  {
     id: 'draw',
     title: 'CAPY DRAW',
     description: 'A place to draw and doodle with Capy.',

@@ -16,6 +16,7 @@ const EXPECTED = [
   ['CAPY FISH', 'playable', 'Cast a line with friends and see who lands the biggest fish.'],
   ['CAPY CAFE', 'playable', 'Blend smoothies, serve customers, and decorate your café.'],
   ['CAPY MART', 'playable', 'Scan the groceries, make change, and race to check out the customer.'],
+  ['CAPY DIRT', 'playable', 'Drive the diggers, haul the dirt, and build it with your crew.'],
   ['CAPY DRAW', 'coming-soon', 'A place to draw and doodle with Capy.'],
   ['CAPY BEAT', 'coming-soon', 'Tap along to the beat with Capy.'],
   ['CAPY TYPE', 'coming-soon', 'Learn your way around the keyboard with Capy.'],
