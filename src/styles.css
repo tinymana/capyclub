@@ -657,3 +657,12 @@ svg {
     50% { transform: translateY(-5px); }
   }
 }
+
+/* iPad first: easy taps for small hands. */
+@media (min-width: 600px) {
+  .play-button,
+  .unavailable {
+    min-height: 66px;
+    font-size: 1.35rem;
+  }
+}
