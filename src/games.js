@@ -65,6 +65,16 @@ export const games = [
     icon: '',
   },
   {
+    id: 'farm',
+    title: 'CAPY FARM',
+    description: 'Plant, water and pick, then pile the harvest on your hat.',
+    status: 'playable',
+    url: 'https://tinymana.github.io/Capy-Farm/play/',
+    art: 'assets/games/farm-logo.webp',
+    scene: 'assets/scenes/farm-start.webp',
+    icon: '',
+  },
+  {
     id: 'draw',
     title: 'CAPY DRAW',
     description: 'A place to draw and doodle with Capy.',

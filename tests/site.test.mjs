@@ -17,6 +17,7 @@ const EXPECTED = [
   ['CAPY CAFE', 'playable', 'Blend smoothies, serve customers, and decorate your café.'],
   ['CAPY MART', 'playable', 'Scan the groceries, make change, and race to check out the customer.'],
   ['CAPY DIRT', 'playable', 'Drive the diggers, haul the dirt, and build it with your crew.'],
+  ['CAPY FARM', 'playable', 'Plant, water and pick, then pile the harvest on your hat.'],
   ['CAPY DRAW', 'coming-soon', 'A place to draw and doodle with Capy.'],
   ['CAPY BEAT', 'coming-soon', 'Tap along to the beat with Capy.'],
   ['CAPY TYPE', 'coming-soon', 'Learn your way around the keyboard with Capy.'],
@@ -35,7 +36,7 @@ const sectionHtml = (id) => {
 };
 const cards = (section) => section.match(/<li class="card[\s\S]*?<\/li>/g) ?? [];
 
-test('registry lists the six games in order with exact names and copy', () => {
+test('registry lists the games in order with exact names and copy', () => {
   assert.deepEqual(
     games.map((g) => [g.title, g.status, g.description]),
     EXPECTED,

@@ -1,6 +1,6 @@
 # Capy Club
 
-The homepage for the Capy games from Tiny Mana Studios. Kids pick a game and press **Play**, which opens that game's own site. CAPY KART, CAPY FISH, CAPY CAFE, CAPY MART and CAPY DIRT each stay on their own site; CAPY DRAW, CAPY BEAT and CAPY TYPE show as Coming Soon.
+The homepage for the Capy games from Tiny Mana Studios. Kids pick a game and press **Play**, which opens that game's own site. CAPY KART, CAPY FISH, CAPY CAFE, CAPY MART, CAPY DIRT and CAPY FARM each stay on their own site; CAPY DRAW, CAPY BEAT and CAPY TYPE show as Coming Soon.
 
 Live address: **https://www.capyclub.games/** (capyclub.games redirects there). It's a small static site: plain HTML and CSS built by a short Node script. There are no accounts and no sign-ups. The only script is the small Capy Hugs counter at the bottom of the page. All paths are relative, so it works at the root of a domain or under a project subdirectory like `https://tinymana.github.io/capyclub/`.
 
@@ -30,6 +30,7 @@ Current destinations:
 | CAPY CAFE | `https://tinymana.github.io/Capycafe/play/` |
 | CAPY MART | `https://tinymana.github.io/KapyMart/play/` |
 | CAPY DIRT | `https://tinymana.github.io/CapyDirt/play/` |
+| CAPY FARM | `https://tinymana.github.io/Capy-Farm/play/` |
 
 If a playable game has an empty `url`, it stays in **Play now** with a "Link unavailable" message, so it never looks like a Coming Soon game.
 
@@ -64,7 +65,7 @@ npm run check:layout  # browser checks at phone, tablet and desktop sizes
 npm run check         # both
 ```
 
-`npm test` checks that the six games are listed in order with exact names, URLs are real `https://` game addresses, Play links open in the same tab and name their game, Coming Soon cards have nothing to click, missing URLs show "Link unavailable", and every asset path is relative and exists.
+`npm test` checks that the games are listed in order with exact names, URLs are real `https://` game addresses, Play links open in the same tab and name their game, Coming Soon cards have nothing to click, missing URLs show "Link unavailable", and every asset path is relative and exists.
 
 `npm run check:layout` serves the site under `/capyclub/` and, at iPhone SE (320), iPhone portrait (390), iPad mini portrait (744) and landscape (1133), and desktop (1440) widths, checks for sideways overflow, broken images, 44px+ Play buttons, keyboard order and visible focus, that tapping each card opens the right game in the same tab, and that Coming Soon cards go nowhere. It also checks that reduced motion turns animations off. Screenshots go to `checks/screenshots/`. It needs Playwright's Chromium the first time: `npm install && npx playwright install chromium`.
 
