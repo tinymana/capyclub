@@ -1,5 +1,5 @@
 // Validates the game registry (src/games.js) and renders the game cards as static HTML.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const STATUSES = ['playable', 'coming-soon'];
@@ -122,7 +122,56 @@ export function renderCard(g, srcDir) {
         </li>`;
 }
 
-export function renderSections(games, srcDir) {
+const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
+
+/** Checks the show registry (src/episodes.js). */
+export function validateEpisodes(episodes, srcDir) {
+  const errors = [];
+  if (!Array.isArray(episodes)) return { errors: ['episodes must be an array'] };
+  const numbers = new Set();
+  episodes.forEach((e, i) => {
+    const where = `episodes[${i}]`;
+    if (!Number.isInteger(e?.number) || e.number < 1) errors.push(`${where}: number must be 1 or more`);
+    if (numbers.has(e?.number)) errors.push(`${where}: duplicate episode number`);
+    numbers.add(e?.number);
+    for (const key of ['title', 'description', 'length']) if (!e?.[key]) errors.push(`${where}: ${key} is required`);
+    for (const [key, ext] of [['video', '.mp4'], ['poster', '.webp'], ['captions', '.vtt']]) {
+      const p = e?.[key] ?? '';
+      if (!p.endsWith(ext) || /^([a-z]+:|\/)/i.test(p)) errors.push(`${where}: ${key} must be a relative ${ext} path inside src/`);
+      else if (srcDir && !existsSync(join(srcDir, p))) errors.push(`${where}: ${key} file not found: src/${p}`);
+      else if (srcDir && key === 'video' && statSync(join(srcDir, p)).size > MAX_VIDEO_BYTES) errors.push(`${where}: video is over 50 MB`);
+    }
+  });
+  return { errors };
+}
+
+/** The show. Browser controls work without the page's script; the script swaps in the big Watch button. */
+export function renderWatch(episodes) {
+  if (!episodes.length) return '';
+  const item = (e) => `<li class="episode" data-episode>
+          <div class="episode__screen">
+            <video class="episode__video" controls playsinline preload="none" width="1920" height="1080" poster="${esc(e.poster)}" aria-label="Episode ${e.number}: ${esc(e.title)}">
+              <source src="${esc(e.video)}" type="video/mp4">
+              <track kind="captions" src="${esc(e.captions)}" srclang="en" label="English">
+            </video>
+            <button class="watch-button" type="button" hidden>Watch<span class="visually-hidden"> episode ${e.number}, ${esc(e.title)}</span></button>
+          </div>
+          <div class="episode__body">
+            <p class="episode__number">Episode ${e.number} <span class="episode__length">${esc(e.length)}</span></p>
+            <h3 class="episode__title">${esc(e.title)}</h3>
+            <p class="episode__copy">${esc(e.description)}</p>
+          </div>
+        </li>`;
+  const newestFirst = [...episodes].sort((a, b) => b.number - a.number);
+  return `<section class="watch" aria-labelledby="watch-show">
+      <h2 class="section-title" id="watch-show">Watch the show</h2>
+      <ul class="watch__list" role="list">
+        ${newestFirst.map(item).join('\n        ')}
+      </ul>
+    </section>`;
+}
+
+export function renderSections(games, srcDir, episodes = []) {
   const playable = games.filter((g) => g.status === 'playable');
   const soon = games.filter((g) => g.status === 'coming-soon');
   const section = (id, heading, list, cls) =>
@@ -134,5 +183,5 @@ export function renderSections(games, srcDir) {
         ${list.map((g) => renderCard(g, srcDir)).join('\n        ')}
       </ul>
     </section>`;
-  return section('play-now', 'Play now', playable, 'games--playable') + '\n    ' + section('coming-soon', 'Coming soon', soon, 'games--soon');
+  return section('play-now', 'Play now', playable, 'games--playable') + '\n    ' + renderWatch(episodes) + '\n    ' + section('coming-soon', 'Coming soon', soon, 'games--soon');
 }

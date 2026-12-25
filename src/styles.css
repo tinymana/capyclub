@@ -439,6 +439,171 @@ svg {
   }
 }
 
+/* ---------- Watch the show ---------- */
+
+.watch {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.watch .section-title {
+  color: var(--pink);
+  text-shadow: 2px 0 0 #fff, -2px 0 0 #fff, 0 2px 0 #fff, 0 -2px 0 #fff, 2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff,
+    5px 0 0 var(--ink), -5px 0 0 var(--ink), 0 5px 0 var(--ink), 0 -5px 0 var(--ink), 4px 4px 0 var(--ink), -4px -4px 0 var(--ink),
+    4px -4px 0 var(--ink), -4px 4px 0 var(--ink), 0 8px 0 var(--ink);
+  padding: 4px 6px 8px;
+}
+
+.watch__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 24px;
+}
+
+.episode {
+  min-width: 0;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 0 var(--ink);
+}
+
+.episode__screen {
+  position: relative;
+  display: grid;
+  background: var(--ink);
+}
+
+.episode__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--ink);
+}
+
+.episode__video:focus-visible {
+  outline: 4px solid var(--sun);
+  outline-offset: -4px;
+}
+
+.watch-button {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(12px, 4%, 30px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-height: 60px;
+  padding: 0 34px;
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(59, 19, 82, 0.55);
+  background: linear-gradient(180deg, #ff7dbb, #ec2f8a 60%, #d81f78);
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 5px 0 var(--ink), 0 10px 26px rgba(42, 14, 70, 0.45);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.watch-button[hidden] {
+  display: none;
+}
+
+.watch-button::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0.4em 0 0.4em 0.64em;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.watch-button::after {
+  /* the whole picture starts the video */
+  content: "";
+  position: absolute;
+  left: -100vw;
+  right: -100vw;
+  bottom: -40px;
+  height: 200vh;
+}
+
+.watch-button:focus-visible {
+  outline: 5px solid var(--sun);
+  outline-offset: 4px;
+}
+
+.episode__screen {
+  overflow: hidden;
+}
+
+.episode__body {
+  padding: 14px 20px 20px;
+}
+
+.episode__number {
+  margin: 0 0 4px;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #c2186b;
+}
+
+.episode__length {
+  margin-left: 0.5em;
+  color: var(--ink-soft);
+  text-transform: none;
+}
+
+.episode__title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.episode__copy {
+  margin: 6px 0 0;
+  font-size: 1.08rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* iPad on its side and up: picture on the left, words on the right */
+@media (min-width: 900px) {
+  .episode {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  }
+  .episode__screen {
+    border-right: 4px solid var(--ink);
+  }
+  .episode__body {
+    align-self: center;
+    padding: 24px 28px;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .episode__screen {
+    border-bottom: 4px solid var(--ink);
+  }
+}
+
 /* ---------- Welcome ---------- */
 
 .welcome {

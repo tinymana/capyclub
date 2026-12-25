@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { games } from '../src/games.js';
-import { urlProblem, validateGames } from '../scripts/registry.mjs';
+import { episodes } from '../src/episodes.js';
+import { urlProblem, validateEpisodes, validateGames } from '../scripts/registry.mjs';
 import { build } from '../scripts/build.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -92,6 +93,20 @@ test('Coming Soon cards are visible and have nothing to click or focus', () => {
     assert.ok(card.includes('<p class="badge">Coming Soon</p>'));
     assert.ok(!/<a[\s>]|<button|tabindex|href=|onclick/i.test(card));
   }
+});
+
+test('the show is on the page, plays from this site and has captions', () => {
+  assert.deepEqual(validateEpisodes(episodes, srcDir).errors, []);
+  const watch = sectionHtml('watch-show');
+  assert.equal((watch.match(/<video /g) ?? []).length, episodes.length);
+  for (const e of episodes) {
+    assert.ok(watch.includes(`<source src="${e.video}" type="video/mp4">`));
+    assert.ok(watch.includes(`<track kind="captions" src="${e.captions}"`));
+    assert.ok(watch.includes(e.title));
+  }
+  assert.ok(!/<iframe|youtube|autoplay/i.test(html), 'no outside player, so no ads');
+  assert.match(watch, /preload="none"/, 'the video only downloads when someone presses Watch');
+  assert.ok(html.indexOf('id="play-now"') < html.indexOf('id="watch-show"') && html.indexOf('id="watch-show"') < html.indexOf('id="coming-soon"'));
 });
 
 test('no hash links and no root-relative asset paths', () => {

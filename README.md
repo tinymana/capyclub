@@ -2,7 +2,7 @@
 
 The homepage for the Capy games from Tiny Mana Studios. Kids pick a game and press **Play**, which opens that game's own site. CAPY KART, CAPY FISH, CAPY CAFE, CAPY MART, CAPY DIRT and CAPY FARM each stay on their own site; CAPY DRAW, CAPY BEAT and CAPY TYPE show as Coming Soon.
 
-Live address: **https://www.capyclub.games/** (capyclub.games redirects there). It's a small static site: plain HTML and CSS built by a short Node script. There are no accounts and no sign-ups. The only script is the small Capy Hugs counter at the bottom of the page. All paths are relative, so it works at the root of a domain or under a project subdirectory like `https://tinymana.github.io/capyclub/`.
+Live address: **https://www.capyclub.games/** (capyclub.games redirects there). It's a small static site: plain HTML and CSS built by a short Node script. There are no accounts and no sign-ups. The only scripts are the Watch button for the show and the small Capy Hugs counter. All paths are relative, so it works at the root of a domain or under a project subdirectory like `https://tinymana.github.io/capyclub/`.
 
 ## Run it locally
 
@@ -35,6 +35,17 @@ Current destinations:
 If a playable game has an empty `url`, it stays in **Play now** with a "Link unavailable" message, so it never looks like a Coming Soon game.
 
 **Launch a Coming Soon game:** change its `status` from `'coming-soon'` to `'playable'` and fill in `url`. Add `art` too if you have a logo.
+
+## Add an episode of the show
+
+"Watch the show" sits between Play now and Coming soon. Episodes live in **`src/episodes.js`**, newest first on the page. The videos play from this site, not YouTube, so there are no ads or suggested videos.
+
+1. Export the episode for the web (this keeps full HD at roughly 15 to 20 MB a minute):
+   `ffmpeg -i episode.mp4 -c:v libx264 -preset slow -crf 25 -maxrate 3M -bufsize 6M -profile:v high -pix_fmt yuv420p -g 48 -c:a aac -b:a 128k -movflags +faststart episode-2.mp4`
+2. Put `episode-2.mp4`, a 1280x720 `episode-2.webp` picture and `episode-2.en.vtt` captions in `src/assets/episodes/`.
+3. Add an entry to `src/episodes.js`, then build, check and push.
+
+GitHub Pages is meant for sites up to 1 GB and about 100 GB of downloads a month, which is roughly 2,800 full views of a 35 MB episode. If the show outgrows that, move the videos to a video host.
 
 ## Replace artwork
 

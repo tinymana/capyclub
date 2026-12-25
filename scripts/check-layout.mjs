@@ -19,6 +19,10 @@ const VIEWPORTS = [
   ['iphone-portrait', 390, 844],
   ['ipad-mini-portrait', 744, 1133],
   ['ipad-mini-landscape', 1133, 744],
+  ['ipad-landscape', 1180, 820],
+  ['ipad-landscape-small', 1024, 768],
+  ['ipad-portrait', 820, 1180],
+  ['iphone-sideways', 844, 390],
   ['desktop', 1440, 900],
 ];
 
@@ -101,7 +105,7 @@ try {
       tabbed.push(
         await page.evaluate(() => {
           const el = document.activeElement;
-          if (!el || el === document.body) return null;
+          if (!el || el === document.body || el.closest('.watch')) return null;
           const style = getComputedStyle(el);
           return { name: el.textContent.trim(), href: el.getAttribute('href'), outline: style.outlineStyle !== 'none' };
         }),
@@ -119,6 +123,18 @@ try {
       fail(`${name}: keyboard order ${JSON.stringify(got)} expected ${JSON.stringify(expected)}`);
     if (focused.some((f) => !f.outline)) fail(`${name}: a focused Play link has no visible outline`);
     await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true });
+
+    // The show: one big Watch button that starts the video on this page.
+    const watch = page.locator('.watch-button').first();
+    const watchBox = await watch.boundingBox();
+    if (!watchBox || watchBox.height < 60) fail(`${name}: Watch button is shorter than 60px`);
+    await tapCenter(page, '.episode__screen >> nth=0');
+    const playing = await page
+      .waitForFunction(() => { const v = document.querySelector('.episode__video'); return !v.paused && v.currentTime > 0.2; }, null, { timeout: 15000 })
+      .then(() => true, () => false);
+    if (!playing) fail(`${name}: the episode did not start (the check needs a browser that plays H.264, such as Chrome)`);
+    if (await watch.isVisible()) fail(`${name}: Watch button still covers the video while it plays`);
+    if (page.url() !== url) fail(`${name}: watching left the page`);
 
     // Each Play link opens its own game in the same tab (tap/click anywhere on the card works too).
     for (const g of linked) {

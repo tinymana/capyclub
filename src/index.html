@@ -98,6 +98,34 @@
   </footer>
 
   <script>
+    // The show: swaps the browser's controls for one big Watch button until the video starts.
+    (function () {
+      var boxes = [].slice.call(document.querySelectorAll('[data-episode]'));
+      boxes.forEach(function (box) {
+        var video = box.querySelector('video');
+        var button = box.querySelector('.watch-button');
+        function rest() { video.controls = false; button.hidden = false; }
+        rest();
+        button.addEventListener('click', function () {
+          boxes.forEach(function (b) { if (b !== box) b.querySelector('video').pause(); });
+          button.hidden = true;
+          video.controls = true;
+          var started = video.play();
+          if (started && started.catch) started.catch(function (e) { if (e.name !== 'AbortError') rest(); });
+          video.focus();
+        });
+        // Back to the picture at the end, ready to watch again.
+        video.addEventListener('ended', function () {
+          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+          if (video.webkitDisplayingFullscreen && video.webkitExitFullscreen) video.webkitExitFullscreen();
+          video.load();
+          rest();
+        });
+      });
+    })();
+  </script>
+
+  <script>
     // Capy Hugs: counts one hug per browser per day and shows the total.
     // Stored in the studio's Supabase project (tiny-mana-jams), table capyclub_hugs.
     // The page can only add a hug or read the total. Nothing about the visitor is sent or kept.
